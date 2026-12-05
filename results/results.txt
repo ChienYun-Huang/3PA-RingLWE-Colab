@@ -1,0 +1,53 @@
+Cell 5:
+a = [   -2 32768] b = [     0 -32767] e = [1 1]
+Cha(a) = [0 1]
+Mod2(a,w) = [0 1]
+Mod2(b,w) = [0 1]
+Random reconciliation: 100/100
+e=-8192: 0 mismatches / 65537 coefficients
+e=-8191: 0 mismatches / 65537 coefficients
+e=-1: 0 mismatches / 65537 coefficients
+e=0: 0 mismatches / 65537 coefficients
+e=1: 0 mismatches / 65537 coefficients
+e=8191: 0 mismatches / 65537 coefficients
+e=8192: 0 mismatches / 65537 coefficients
+
+Cell 7:
+
+SD–GWN
+SD key:   9ae2d8438e639497d29d11657605eadd1675eb781deb4acb146967b7b039da6c
+Peer key: 9ae2d8438e639497d29d11657605eadd1675eb781deb4acb146967b7b039da6c
+Match: True
+
+SD–DU
+SD key:   90cddfab3d35e717f6218a3892f1951224bcfd237d066a1dd47167d67b245c15
+Peer key: 90cddfab3d35e717f6218a3892f1951224bcfd237d066a1dd47167d67b245c15
+Match: True
+
+Cell 9:
+Successful sessions: 100 / 100
+registration_ms 35.86098126998877
+authentication_ms 7.643103170012182
+aes_ms 0.07109605001460295
+expired REJECT timestamp
+beta REJECT beta
+password REJECT login
+ciphertext REJECT 
+
+Cell 13:
+Successful sessions: 100 / 100
+Failed sessions: 0
+TA initialization mean (ms): 0.5380773799879535
+
+     Registration  Authentication
+SD      11.486985        3.340422
+GWN     12.159689        2.640151
+DU      11.661314        1.654903
+<Figure size 800x500 with 1 Axes>
+Cell 15:
+Python: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
+Platform: Linux-6.6.159+-x86_64-with-glibc2.39
+NumPy: 2.4.6
+cryptography: 50.0.2
+pandas: 2.2.3
+
