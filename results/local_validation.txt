@@ -1,0 +1,19 @@
+Independent local validation (supplementary; not the Colab experiment)
+Date: December 5, 2026
+Python 3.13.5; NumPy 2.3.5; pandas 2.2.3; matplotlib 3.10.8; cryptography 46.0.4
+protocol.py Git blob: 41e5d835e71d91c8f4bbc477a0070514e245ea98
+run_experiments.py Git blob: 1586cdaa1009592c27d8911f0cfc067171f127cf
+Commands: python -m py_compile protocol.py run_experiments.py; python run_experiments.py
+Exit status: 0
+Random reconciliation: 100/100
+Selected exhaustive scalar comparisons: 458759; mismatches: 0
+SD–GWN key match: True
+SD–DU key match: True
+Successful sessions: 100/100
+Failed sessions: 0
+expired PASS expected: timestamp observed: timestamp
+beta PASS expected: beta observed: beta
+password PASS expected: login observed: login
+ciphertext PASS expected: InvalidTag observed: InvalidTag
+CSV and PNG generation: completed
+This test used the exact repository scripts, but not the exact pinned Colab package versions. It is a functional smoke test, not a formal security validation or the source of the Colab performance data.

@@ -6,6 +6,7 @@ Educational implementation and correctness evaluation of the core three-party au
 Simulate TA, SD, GWN and DU in one Python runtime. TA initializes and registers entities; authentication follows SD → GWN → DU → SD, deriving SD–GWN and SD–DU keys. SD and GWN perform AES-256-GCM transfer of synthetic data. No physical hardware is necessary.
 
 ## Run in Google Colab (recommended)
+The revised notebook was executed in Google Colab on December 5, 2026. Its saved outputs and `results/` contain the matching latest experiment evidence. The original run remains archived in `3PA_RingLWE_baseline.ipynb` and `results/baseline/`. A future rerun produces different timings; update the documented values only with the matching exported evidence.
 1. Open [Google Colab](https://colab.research.google.com/), upload `3PA_RingLWE.ipynb`, and select CPU runtime.
 2. Select Runtime → Run all. The first cell installs dependencies. The notebook generates CSV records, charts and a downloadable experiment ZIP.
 3. Expected results: matching reconciliation vectors and session keys for successful runs, and rejection of the four selected negative cases. Review any failures instead of assuming success. New timings will vary.
@@ -18,48 +19,55 @@ python -m pip install -r requirements.txt
 python run_experiments.py
 ```
 
-The local script exports fresh CSVs and plots to the working directory; archived Colab evidence remains in `results/`. Matplotlib was not version-recorded in the original run, so it is unpinned. The local script is extracted from the notebook; only the notebook's Colab run is evidenced by the supplied outputs.
+The local script exports fresh CSVs (including negative_tests.csv) and plots to the working directory; archived Colab evidence remains in `results/`. Matplotlib was not version-recorded in the original run, so it is unpinned. The local script is extracted from the notebook; the revised Colab run is evidenced by the saved notebook and exported files. The optional standalone script was independently smoke-tested using the exact GitHub script versions in a separate Linux Python 3.13.5 environment (NumPy 2.3.5, pandas 2.2.3, matplotlib 3.10.8, cryptography 46.0.4). All 100 normal sessions, both key-pair checks, the reconciliation checks and all four expected-rejection tests passed. This supplementary test did not use the exact pinned Colab dependencies; its timings are not included in the archived Colab measurements.
 
 ## Files
 | File | Purpose |
 |---|---|
-| `3PA_RingLWE.ipynb` | Executed notebook, Markdown, original code and saved outputs |
+| `3PA_RingLWE.ipynb` | Revised, executed notebook with saved outputs and matching results |
+| `3PA_RingLWE_baseline.ipynb` | Earlier executed notebook, preserved as a baseline |
 | `protocol.py` | Core Python implementation |
 | `run_experiments.py` | Standalone experiment runner |
 | `requirements.txt` | Dependencies |
-| `results/` | Original CSVs, plots, environment and extracted text logs |
+| `results/` | Latest Colab CSVs, plots, environment and extracted text logs |
+| `results/baseline/` | Previous-run evidence preserved unchanged |
 
-## Observed results
+## Observed results — revised Colab run (December 5, 2026)
 
 The saved Google Colab CPU run completed all 100 normal sessions successfully, with zero failures. Both independently derived session-key pairs matched in the separate demonstration. The deterministic reconciliation example and 100 random polynomial trials matched; all 458,759 scalar checks (65,537 centered coefficients for each of seven selected errors) produced zero mismatches. This is not an exhaustive test over every possible error value or parameter set.
 
-| Negative test | Observed outcome |
-|---|---|
-| Expired timestamp | Rejected: timestamp |
-| Modified beta | Rejected: beta |
-| Incorrect password | Rejected: login |
-| Modified AES-GCM ciphertext | Rejected (InvalidTag) |
+| Negative test | Expected rejection | Observed rejection | Result |
+|---|---|---|---|
+| Expired timestamp | timestamp | timestamp | PASS |
+| Modified beta | beta | beta | PASS |
+| Incorrect password | login | login | PASS |
+| Modified AES-GCM ciphertext | InvalidTag | InvalidTag | PASS |
+
+All four tests reached their intended rejection condition. See [`negative_tests.csv`](results/negative_tests.csv) for the exact recorded outcomes.
 
 | Stage | Mean time (ms) |
 |---|---:|
-| Setup and registration | 35.8610 |
-| Authentication | 7.6431 |
-| AES-GCM data transfer | 0.0711 |
-| Total | 43.5752 |
+| Setup and registration | 76.0779 |
+| Authentication | 16.9920 |
+| AES-GCM data transfer | 0.1635 |
+| Total | 93.2334 |
 
 | Entity | Registration (ms) | Authentication (ms) |
 |---|---:|---:|
-| SD | 11.4870 | 3.3404 |
-| GWN | 12.1597 | 2.6402 |
-| DU | 11.6613 | 1.6549 |
+| SD | 25.3442 | 7.5477 |
+| GWN | 25.4869 | 5.9676 |
+| DU | 24.0515 | 3.4658 |
 
-TA initialization mean: 0.5381 ms. Registration segments include TA work. The same 100 successful sessions are used for both timing charts. The measured durations are local computation times, not Raspberry Pi measurements or network latency. Setup and registration represent about 82.3% of the measured mean total.
+TA initialization mean: 1.1744 ms. Registration segments include TA work. The same 100 successful sessions are used for both timing charts. The measured durations are local computation times, not Raspberry Pi measurements or network latency. Setup and registration represent about 81.6% of the measured mean total.
 
 ![Overall timing](results/timing.png)
 
 ![Per-entity timing](results/entity_timing.png)
 
+The previous baseline run had a mean total duration of 43.5752 ms; these timings are archived rather than directly compared as a speedup or slowdown because Colab runtime load may vary.
+
 ## Scope and limitations
+The GWN registration digest check is a self-consistency check using identical inputs, not independent TA/GWN authentication. The B value uses public fields and is not independent evidence of GWN identity. The revised negative tests require the expected rejection reason (including InvalidTag for ciphertext), write `negative_tests.csv`, and fail when an unrelated rejection occurs. They still do not prove general attack resistance.
 This is an adapted implementation, not an exact reproduction. See Sections 3–4 and 8 of the notebook for parameter choices, formula corrections, simulated biometric handling and assumptions on message forwarding/trusted key lookup. It excludes blockchain, PBFT, lattice data encryption and analytics. No claimed production security level or formal security proof; selected negative tests do not establish general attack resistance. Timing is single-process Colab computation, not hardware or network performance.
 
 ## Contribution and academic integrity

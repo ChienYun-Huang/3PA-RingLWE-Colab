@@ -1,4 +1,4 @@
-Cell 5:
+Notebook cell index 5 (execution 3):
 a = [   -2 32768] b = [     0 -32767] e = [1 1]
 Cha(a) = [0 1]
 Mod2(a,w) = [0 1]
@@ -12,42 +12,49 @@ e=1: 0 mismatches / 65537 coefficients
 e=8191: 0 mismatches / 65537 coefficients
 e=8192: 0 mismatches / 65537 coefficients
 
-Cell 7:
+Notebook cell index 7 (execution 4):
 
 SD–GWN
-SD key:   9ae2d8438e639497d29d11657605eadd1675eb781deb4acb146967b7b039da6c
-Peer key: 9ae2d8438e639497d29d11657605eadd1675eb781deb4acb146967b7b039da6c
+SD key:   53865bfa4833169ae23e3b622acf92cbeae201deb62806ba812d51edb87fece3
+Peer key: 53865bfa4833169ae23e3b622acf92cbeae201deb62806ba812d51edb87fece3
 Match: True
 
 SD–DU
-SD key:   90cddfab3d35e717f6218a3892f1951224bcfd237d066a1dd47167d67b245c15
-Peer key: 90cddfab3d35e717f6218a3892f1951224bcfd237d066a1dd47167d67b245c15
+SD key:   498a6b3379517f11461e340f19d184930b4f8f0b12de3b79f7b9e2b05ca720d8
+Peer key: 498a6b3379517f11461e340f19d184930b4f8f0b12de3b79f7b9e2b05ca720d8
 Match: True
 
-Cell 9:
+Notebook cell index 9 (execution 5):
 Successful sessions: 100 / 100
-registration_ms 35.86098126998877
-authentication_ms 7.643103170012182
-aes_ms 0.07109605001460295
-expired REJECT timestamp
-beta REJECT beta
-password REJECT login
-ciphertext REJECT 
+registration_ms 76.0779129599996
+authentication_ms 16.99197523001658
+aes_ms 0.16347038999811048
+expired PASS expected: timestamp observed: timestamp
+beta PASS expected: beta observed: beta
+password PASS expected: login observed: login
+ciphertext PASS expected: InvalidTag observed: InvalidTag
 
-Cell 13:
+Notebook cell index 11 (execution 6):
+<Figure size 800x500 with 1 Axes>
+
+Notebook cell index 13 (execution 7):
 Successful sessions: 100 / 100
 Failed sessions: 0
-TA initialization mean (ms): 0.5380773799879535
+TA initialization mean (ms): 1.1744395600180724
 
      Registration  Authentication
-SD      11.486985        3.340422
-GWN     12.159689        2.640151
-DU      11.661314        1.654903
+SD      25.344202        7.547659
+GWN     25.486911        5.967584
+DU      24.051535        3.465780
 <Figure size 800x500 with 1 Axes>
-Cell 15:
+
+Notebook cell index 15 (execution 8):
 Python: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
 Platform: Linux-6.6.159+-x86_64-with-glibc2.39
 NumPy: 2.4.6
 cryptography: 50.0.2
 pandas: 2.2.3
 
+
+<IPython.core.display.Javascript object>
+<IPython.core.display.Javascript object>
