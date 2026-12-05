@@ -1,4 +1,7 @@
 from protocol import *
+# Run from the repository root; archived evidence remains in results/.
+import matplotlib
+matplotlib.use('Agg')
 # Deterministic example under the actual system modulus
 a_demo = np.array([-2, Q//2], dtype=np.int64)
 e_demo = np.array([1, 1], dtype=np.int64)
@@ -51,9 +54,24 @@ for i in range(100):
 print('Successful sessions:',sum(r['success'] for r in rows),'/ 100')
 for k in ('registration_ms','authentication_ms','aes_ms'):
     vals=[r[k] for r in rows if r['success']]; print(k,statistics.mean(vals) if vals else 'N/A')
-for case in ('expired','beta','password','ciphertext'):
-    try: run(case); print(case,'UNEXPECTED ACCEPT')
-    except (ValueError,InvalidTag) as e: print(case,'REJECT',str(e))
+expected_rejections = {'expired':'timestamp', 'beta':'beta', 'password':'login', 'ciphertext':'InvalidTag'}
+negative_results = []
+for case, expected in expected_rejections.items():
+    try:
+        run(case)
+        observed = 'ACCEPT'
+    except InvalidTag:
+        observed = 'InvalidTag'
+    except ValueError as exc:
+        observed = str(exc)
+    passed = observed == expected
+    negative_results.append(dict(case=case, expected=expected, observed=observed, passed=passed))
+    print(case, 'PASS' if passed else 'FAIL', 'expected:', expected, 'observed:', observed)
+with open('negative_tests.csv','w',newline='') as f:
+    w=csv.DictWriter(f,fieldnames=['case','expected','observed','passed'])
+    w.writeheader(); w.writerows(negative_results)
+if not all(r['passed'] for r in negative_results):
+    raise AssertionError('At least one negative test did not reach the intended rejection')
 with open('results.csv','w',newline='') as f:
     w=csv.DictWriter(f,fieldnames=['trial','success','registration_ms','authentication_ms','aes_ms','error','setup_ms','SD_registration_ms','GWN_registration_ms','DU_registration_ms','SD_authentication_ms','GWN_authentication_ms','DU_authentication_ms']); w.writeheader(); w.writerows(rows)
 
@@ -68,14 +86,14 @@ labels = ["Setup and\nRegistration","Authentication","AES-256-GCM\nData Transfer
 fig,ax = plt.subplots(figsize=(8,5))
 bars = ax.bar(labels,values,color=["#4472C4","#ED7D31","#70AD47"],width=.55)
 ax.bar_label(bars,fmt="%.4f",padding=5)
-ax.set_title("Execution Time of 3PA-RingLWE in Google Colab")
+ax.set_title("Execution Time of 3PA-RingLWE (Local Python)")
 ax.set_ylabel("Mean Execution Time (ms)")
 ax.set_ylim(0,max(values)*1.2)
 ax.grid(axis="y",linestyle="--",alpha=.3)
 ax.set_axisbelow(True)
 plt.tight_layout()
 plt.savefig("timing.png",dpi=300,bbox_inches="tight")
-plt.show()
+plt.close()
 
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -99,12 +117,12 @@ print(summary)
 ax = summary.plot.bar(figsize=(8,5),rot=0,color=["#4472C4","#ED7D31"])
 for group in ax.containers:
     ax.bar_label(group,fmt="%.3f",padding=3)
-ax.set_title("Per-Entity Computation Time in Google Colab")
+ax.set_title("Per-Entity Computation Time (Local Python)")
 ax.set_ylabel("Mean Execution Time (ms)")
 ax.set_ylim(0,summary.to_numpy().max()*1.22)
 ax.grid(axis="y",linestyle="--",alpha=.3)
 ax.set_axisbelow(True)
 plt.tight_layout()
 plt.savefig("entity_timing.png",dpi=300,bbox_inches="tight")
-plt.show()
+plt.close()
 summary.to_csv("entity_summary.csv")
