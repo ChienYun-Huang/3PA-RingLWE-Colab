@@ -3,3 +3,14 @@ __pycache__/
 .venv/
 .env
 *.pem
+
+# Fresh experiment artifacts (archived evidence under results/ remains tracked)
+/results.csv
+/negative_tests.csv
+/timing.png
+/entity_timing.csv
+/entity_summary.csv
+/entity_failures.csv
+/entity_timing.png
+/environment.txt
+/experiment_results.zip
