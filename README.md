@@ -93,7 +93,7 @@ This is an adapted implementation, not an exact reproduction. See Sections 3–4
 - Execution of the protocol implementation in Google Colab.
 - Collection and verification of experimental results.
 
-AI-assisted tools were used to support code development, debugging, testing, and technical documentation.
+AI-assisted tools were used to support code development, debugging, testing.
 
 All data and displayed session keys are disposable synthetic test values, not operational credentials.
 
