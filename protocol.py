@@ -48,6 +48,7 @@ def register(a,master,role,ident,boot=0):
     pid=H(ident,s,e,mk,boot) if role!='DU' else H(ident,l1,l2,H('synthetic-biometric',ident))
     out=dict(role=role,ident=ident,l1=l1,l2=l2,s=s,e=e,mk=mk,pk=pk,pid=pid,boot=boot)
     if role=='GWN':
+        # Simulation-only self-consistency check, NOT independent TA/GWN authentication.
         k=center(mul(a,l1)+l2); u=H(k,pid); check(eq(u,H(center(mul(a,l1)+l2),pid)),'registration')
     if role=='DU':
         omega=H('synthetic-biometric',ident); pw='demo-password'; key=H(ident,pw,omega); nonce=secrets.token_bytes(12)
@@ -108,6 +109,7 @@ def run(tamper=None):
     A=H1(kg,gs,sg,new); B=H1(m2['pid'],m2['c'],now)
     gw_auth_ms=(time.perf_counter()-t0)*1000
     t0=time.perf_counter()
+    # B is computed from public fields and is not independent proof of GWN identity.
     fresh(m2['t'],now); check(np.array_equal(B,H1(m2['pid'],m2['c'],m2['t'])),'B')
     m3,su=offer(a,du,sd['pk'],now,login=('wrong' if tamper=='password' else du['pw'],du['omega']))
     ku=H(du['pid'],star,m3['c'],m1['c'],su,m3['beta'],m1['beta']); Au=H(ku,su,star)
@@ -122,6 +124,7 @@ def run(tamper=None):
     su2=receive(m3,sd['s'],du['pk'],du['pid'],now)
     ks2=H(du['pid'],star,m3['c'],m1['c'],su2,m3['beta'],m1['beta'])
     check(eq(Au,H(ks2,su2,star)),'DU confirmation')
+    # Equality below is a simulation-level correctness assertion; PID update is not synchronized across sessions.
     check(eq(kg,ks) and eq(ku,ks2),'key mismatch'); sd['pid']=new2
     authenticated=time.perf_counter()
     sd_auth_ms=sd_offer_ms+(authenticated-t0)*1000
