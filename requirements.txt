@@ -1,0 +1,4 @@
+numpy==2.4.6
+cryptography==50.0.2
+pandas==2.2.3
+matplotlib
