@@ -19,7 +19,7 @@ python -m pip install -r requirements.txt
 python run_experiments.py
 ```
 
-The local script exports fresh CSVs (including negative_tests.csv) and plots to the working directory; archived Colab evidence remains in `results/`. Matplotlib was not version-recorded in the original run, so it is unpinned. The local script is extracted from the notebook; the revised Colab run is evidenced by the saved notebook and exported files. The optional standalone script has not yet been independently executed.
+The local script exports fresh CSVs (including negative_tests.csv) and plots to the working directory; archived Colab evidence remains in `results/`. Matplotlib was not version-recorded in the original run, so it is unpinned. The local script is extracted from the notebook; the revised Colab run is evidenced by the saved notebook and exported files. The optional standalone script was independently smoke-tested using the exact GitHub script versions in a separate Linux Python 3.13.5 environment (NumPy 2.3.5, pandas 2.2.3, matplotlib 3.10.8, cryptography 46.0.4). All 100 normal sessions, both key-pair checks, the reconciliation checks and all four expected-rejection tests passed. This supplementary test did not use the exact pinned Colab dependencies; its timings are not included in the archived Colab measurements.
 
 ## Files
 | File | Purpose |
