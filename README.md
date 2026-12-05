@@ -6,6 +6,7 @@ Educational implementation and correctness evaluation of the core three-party au
 Simulate TA, SD, GWN and DU in one Python runtime. TA initializes and registers entities; authentication follows SD → GWN → DU → SD, deriving SD–GWN and SD–DU keys. SD and GWN perform AES-256-GCM transfer of synthetic data. No physical hardware is necessary.
 
 ## Run in Google Colab (recommended)
+The revised notebook has cleared outputs and must be rerun before claiming revised results. `3PA_RingLWE_baseline.ipynb` preserves the original executed notebook. `results/` contains the matching original experiment evidence.
 1. Open [Google Colab](https://colab.research.google.com/), upload `3PA_RingLWE.ipynb`, and select CPU runtime.
 2. Select Runtime → Run all. The first cell installs dependencies. The notebook generates CSV records, charts and a downloadable experiment ZIP.
 3. Expected results: matching reconciliation vectors and session keys for successful runs, and rejection of the four selected negative cases. Review any failures instead of assuming success. New timings will vary.
@@ -18,18 +19,19 @@ python -m pip install -r requirements.txt
 python run_experiments.py
 ```
 
-The local script exports fresh CSVs and plots to the working directory; archived Colab evidence remains in `results/`. Matplotlib was not version-recorded in the original run, so it is unpinned. The local script is extracted from the notebook; only the notebook's Colab run is evidenced by the supplied outputs.
+The local script exports fresh CSVs (including negative_tests.csv) and plots to the working directory; archived Colab evidence remains in `results/`. Matplotlib was not version-recorded in the original run, so it is unpinned. The local script is extracted from the notebook; only the baseline Colab run is evidenced by the archived outputs. The revised local script is not yet independently executed.
 
 ## Files
 | File | Purpose |
 |---|---|
-| `3PA_RingLWE.ipynb` | Executed notebook, Markdown, original code and saved outputs |
+| `3PA_RingLWE.ipynb` | Revised notebook; outputs cleared pending rerun |
+| `3PA_RingLWE_baseline.ipynb` | Original executed notebook with archived evidence |
 | `protocol.py` | Core Python implementation |
 | `run_experiments.py` | Standalone experiment runner |
 | `requirements.txt` | Dependencies |
 | `results/` | Original CSVs, plots, environment and extracted text logs |
 
-## Observed results
+## Archived Colab baseline results (before review changes)
 
 The saved Google Colab CPU run completed all 100 normal sessions successfully, with zero failures. Both independently derived session-key pairs matched in the separate demonstration. The deterministic reconciliation example and 100 random polynomial trials matched; all 458,759 scalar checks (65,537 centered coefficients for each of seven selected errors) produced zero mismatches. This is not an exhaustive test over every possible error value or parameter set.
 
@@ -60,6 +62,7 @@ TA initialization mean: 0.5381 ms. Registration segments include TA work. The sa
 ![Per-entity timing](results/entity_timing.png)
 
 ## Scope and limitations
+The GWN registration digest check is a self-consistency check using identical inputs, not independent TA/GWN authentication. The B value uses public fields and is not independent evidence of GWN identity. The revised negative tests require the expected rejection reason (including InvalidTag for ciphertext), write `negative_tests.csv`, and fail when an unrelated rejection occurs. They still do not prove general attack resistance.
 This is an adapted implementation, not an exact reproduction. See Sections 3–4 and 8 of the notebook for parameter choices, formula corrections, simulated biometric handling and assumptions on message forwarding/trusted key lookup. It excludes blockchain, PBFT, lattice data encryption and analytics. No claimed production security level or formal security proof; selected negative tests do not establish general attack resistance. Timing is single-process Colab computation, not hardware or network performance.
 
 ## Contribution and academic integrity
