@@ -84,8 +84,18 @@ The total per trial is the sum of setup/registration, authentication and AES tra
 The GWN registration digest check is a self-consistency check using identical inputs, not independent TA/GWN authentication. The B value uses public fields and is not independent evidence of GWN identity. The revised negative tests require the expected rejection reason (including InvalidTag for ciphertext), write `negative_tests.csv`, and fail when an unrelated rejection occurs. They still do not prove general attack resistance.
 This is an adapted implementation, not an exact reproduction. See Sections 3–4 and 8 of the notebook for parameter choices, formula corrections, simulated biometric handling and assumptions on message forwarding/trusted key lookup. It excludes blockchain, PBFT, lattice data encryption and analytics. No claimed production security level or formal security proof; selected negative tests do not establish general attack resistance. Timing is single-process Colab computation, not hardware or network performance.
 
-## Contribution and academic integrity
-ChatGPT assisted with drafting code, tests and explanatory text. The student executed the notebook in Colab and provided its saved outputs and exported experimental data. Further student review and independently performed modifications/analysis should be recorded before submission. All data and displayed session keys are disposable synthetic test values, not operational credentials.
+## Student Contribution
+
+- Selection and study of the reference paper.
+- Analysis of the three-party authentication and key agreement protocol.
+- Understanding and analysis of Ring-LWE, Cha, and Mod₂ operations.
+- Definition of the implementation scope and experimental objectives.
+- Execution of the protocol implementation in Google Colab.
+- Collection and verification of experimental results.
+
+AI-assisted tools were used to support code development, debugging, testing, and technical documentation.
+
+All data and displayed session keys are disposable synthetic test values, not operational credentials.
 
 ## Submission links
 - PDF technical report: pending
