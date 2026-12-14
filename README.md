@@ -103,5 +103,5 @@ All data and displayed session keys are disposable synthetic test values, not op
 - Five-minute demo preparation: [Chinese narration and screen sequence](docs/demo_script_zh-TW.md)
 - Five-minute demonstration video: pending AI narration, Chinese subtitles and final video export. The linked script is preparation material, not a finished video.
 
-The report uses the December 5, 2026 revised Colab evidence (100/100 successful sessions, four expected-rejection checks, 93.2334 ms mean total). The report includes the two Colab timing figures supplied by the student. Its separate key and negative-test text panels are retypeset from saved notebook output and explicitly labeled. Teacher access and course-system submission remain to be completed.
+The report uses the December 5, 2026 revised Colab evidence (100/100 successful sessions, four expected-rejection checks, 93.2334 ms mean total). The report includes two Colab timing figures and five original execution-output screenshots supplied by the student, covering the environment, reconciliation checks, matching session keys, normal and negative tests, and per-entity timings. Teacher access and course-system submission remain to be completed.
 
