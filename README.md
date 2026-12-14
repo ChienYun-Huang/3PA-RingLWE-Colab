@@ -98,5 +98,10 @@ AI-assisted tools were used to support code development, debugging, testing.
 All data and displayed session keys are disposable synthetic test values, not operational credentials.
 
 ## Submission links
-- PDF technical report: pending
-- Five-minute demonstration video: pending
+- PDF technical report: [Traditional Chinese report, 12 A4 pages](docs/technical_report_zh-TW.pdf)
+- Editable report: [Word source](docs/technical_report_zh-TW.docx)
+- Five-minute demo preparation: [Chinese narration and screen sequence](docs/demo_script_zh-TW.md)
+- Five-minute demonstration video: pending student recording and upload. The linked script is preparation material, not a recorded video.
+
+The report uses the December 5, 2026 revised Colab evidence (100/100 successful sessions, four expected-rejection checks, 93.2334 ms mean total). Its execution-output panels are retypeset from saved notebook output and explicitly labeled; they are not original Colab UI screenshots. Teacher access and course-system submission remain to be completed.
+
